@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rules Reader - the deadline that actually matters</title>
+<meta name="description" content="An agent that reads a competition or job listing and returns the real deadline, the actual deliverables, and the contradictions on the page." />
+<link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Rules Reader</span>
+    </div>
+    <p class="pitch">Listings lie about deadlines. This agent reads the page, the stage table and the portal, then tells you what actually has to be in by when.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="run-form" class="runner" autocomplete="off">
+    <input id="url" name="url" type="url" placeholder="https://unstop.com/hackathons/..." spellcheck="false" required />
+    <button id="run" type="submit">Read it</button>
+  </form>
+  <div class="samples">
+    <span>Try:</span>
+    <button class="chip" data-url="https://unstop.com/hackathons/ai-agent-hackathon-2026-cosmicraft-labs-1852831">AI Agent Hackathon 2026</button>
+    <button class="chip" data-url="https://unstop.com/hackathons/coding-in-christmas-unstop-igniters-club-srm-ap-1868053">Coding in Christmas</button>
+  </div>
+
+  <ol class="how">
+    <li><b>Reads the listing</b><span>dates, stage table, requirements, fees, team rules</span></li>
+    <li><b>Follows the portal</b><span>because the listing is rarely where the work is judged</span></li>
+    <li><b>Flags the contradictions</b><span>expired badges, two close times, timezone gaps</span></li>
+  </ol>
+
+  <section id="status" class="status" hidden>
+    <div class="status-line">
+      <span class="spinner" id="spinner"></span>
+      <span id="status-text">Starting the agent</span>
+    </div>
+    <ol id="trace-live" class="trace-live"></ol>
+  </section>
+
+  <section id="error" class="error" hidden></section>
+
+  <section id="result" class="result" hidden>
+    <div class="hero">
+      <div class="hero-label">The date that matters</div>
+      <div class="hero-date" id="deadline">-</div>
+      <div class="hero-meta">
+        <span id="countdown" class="countdown"></span>
+        <span id="confidence" class="badge"></span>
+      </div>
+      <div class="hero-evidence" id="deadline-evidence"></div>
+    </div>
+
+    <div id="conflicts" class="conflicts" hidden>
+      <h2>Contradictions on the page</h2>
+      <div id="conflict-list"></div>
+    </div>
+    <p id="notes" class="notes" hidden></p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What has to exist</h2>
+        <ul id="requirements" class="req"></ul>
+      </div>
+      <div class="card">
+        <h2>Conditions</h2>
+        <dl id="facts" class="facts"></dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Checklist</h2>
+      <ul id="checklist" class="checklist"></ul>
+    </div>
+
+    <div class="card" id="other-dates-card" hidden>
+      <h2>Every other date it found</h2>
+      <ul id="other-dates" class="dates"></ul>
+    </div>
+
+    <details class="card trace-card" id="trace-card" open>
+      <summary><h2>Agent trace</h2><span id="trace-count"></span></summary>
+      <ol id="trace" class="trace"></ol>
+    </details>
+
+    <p class="source">Read from <a id="source-link" href="#" target="_blank" rel="noreferrer"></a></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span id="foot-note">Every claim above is traceable to a line on the page.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
