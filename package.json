@@ -1,0 +1,17 @@
+{
+  "name": "rules-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An agent that reads a competition or job listing and returns the deadline that actually matters, the real deliverables, and the contradictions on the page.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}
